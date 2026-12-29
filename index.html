@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BESWARE: Enterprise Password Manager v1.0 for Salesforce</title>
+    <style>
+        :root {
+            --primary: #0176d3;       /* Salesforce Blue */
+            --accent: #00d4ff;        /* Shield Cyan Accent */
+            --dark: #0b192c;          /* Deep Navy matching logo shield */
+            --dark-sub: #162a45;
+            --text: #181818;
+            --muted: #54698d;
+            --bg: #f4f6f9;
+            --card: #ffffff;
+            --border: #e5e5e5;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg);
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-sub) 100%);
+            color: #ffffff;
+            padding: 4rem 1.5rem 5rem 1.5rem;
+            text-align: center;
+        }
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            background-color: var(--primary);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 0.8rem 1.6rem;
+            border-radius: 6px;
+            text-decoration: none;
+            box-shadow: 0 4px 14px rgba(1, 118, 211, 0.4);
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+        .cta-btn:hover {
+            background-color: var(--primary-hover);
+            text-decoration: none;
+            transform: translateY(-1px);
+        }
+
+        .logo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(0, 212, 255, 0.12);
+            border: 1px solid rgba(0, 212, 255, 0.35);
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.82rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            margin-bottom: 1.25rem;
+        }
+        header h1 {
+            margin: 0 0 0.75rem 0;
+            font-size: 2.35rem;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+        header p {
+            margin: 0 auto;
+            max-width: 640px;
+            font-size: 1.15rem;
+            color: #cbd5e1;
+        }
+        main {
+            max-width: 900px;
+            margin: -2.75rem auto 3.5rem auto;
+            padding: 0 1.25rem;
+        }
+        .card {
+            background: var(--card);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(11, 25, 44, 0.06);
+            border: 1px solid var(--border);
+        }
+        h2 {
+            color: var(--dark);
+            margin-top: 0;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            border-bottom: 2px solid var(--bg);
+            padding-bottom: 0.5rem;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.25rem;
+        }
+        .feature-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.25rem;
+        }
+        .feature-box h3 {
+            margin: 0 0 0.4rem 0;
+            color: var(--primary);
+            font-size: 1.05rem;
+        }
+        .feature-box p {
+            margin: 0;
+            font-size: 0.93rem;
+            color: var(--muted);
+        }
+        .security-banner {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            background: #f0f7ff;
+            border-left: 4px solid var(--primary);
+            padding: 1.1rem 1.25rem;
+            border-radius: 6px;
+            margin: 1.25rem 0;
+        }
+        .security-stat {
+            flex: 1 1 180px;
+        }
+        .security-stat strong {
+            display: block;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+        .security-stat span {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+        ul.clean-list {
+            padding-left: 1.25rem;
+            margin: 0.75rem 0 0 0;
+        }
+        ul.clean-list li {
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+		<img
+			src="Besware Company Banner Thin.jpg"
+			alt="BESWARE"			
+			style="width: 100%; max-width: 1100px; height: 220px; object-fit: cover; object-position: center; display: block; margin: 0 auto 24px auto; border-radius: 12px;"
+        <div class="logo-badge">
+            <!-- Inline SVG Shield Icon matching your brand -->
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <circle cx="12" cy="11" r="2"></circle>
+                <path d="M12 13v3"></path>
+            </svg>
+            Zero-Knowledge Native Salesforce App
+        </div>
+        <h1>BESWARE: Password Manager v1.0</h1>
+        <p>Enterprise-grade credential management built natively on Salesforce—where your master password and plaintext secrets never leave your browser.</p>
+
+
+<!-- TEMPORARY UNTIL LISTED ON APPEXCHANGE -->
+		<a href="javascript:void(0);" onclick="alert('App Listing Coming Soon!');" class="cta-btn">
+			<span>Get It on Salesforce AppExchange</span>
+			<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+				<polyline points="15 3 21 3 21 9"></polyline>
+				<line x1="10" y1="14" x2="21" y2="3"></line>
+			</svg>
+		</a>
+		
+<!-- Update href below once your AppExchange listing URL is live -->
+<!--
+        <a href="https://salesforce.com" class="cta-btn" target="_blank" rel="noopener noreferrer">
+            <span>Get It on Salesforce AppExchange</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+        </a>
+-->
+
+    </header>
+
+    <main>
+        <!-- Overview & Core Features -->
+        <section class="card" id="overview">
+            <h2>Built for Zero-Knowledge Security</h2>
+            <p><strong>BESWARE: Password Manager</strong> eliminates scattered spreadsheets and insecure credential sharing by giving every Salesforce user a private, encrypted vault directly inside Lightning Experience. All encryption and decryption happen locally in your browser before data ever touches Salesforce servers—meaning not even system administrators can view your stored passwords or notes.</p>
+
+            <div class="grid-3">
+                <div class="feature-box">
+                    <h3>Credential Encryption</h3>
+                    <p>Passwords, Prior Passwords, and Description/Notes are encrypted in your browser using AES-256-GCM before storage.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>Organized Credential Group Names</h3>
+                    <p>Categorize unlimited logins into custom folders with instant client-side search across encrypted fields and flexible Table or Card views.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>Password Generator & Audit</h3>
+                    <p>Generate cryptographically random passwords, score credential strength, track password history, and run built-in security health audits.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>Clipboard Auto-Clear</h3>
+                    <p>One-click password copying automatically overwrites your system clipboard after a configurable timeout (default 30 seconds).</p>
+                </div>
+                <div class="feature-box">
+                    <h3>Inactivity Auto-Lock</h3>
+                    <p>Unattended vaults automatically lock and purge session keys from browser memory after your chosen idle period. Timeout, user customizable</p>
+                </div>
+                <div class="feature-box">
+                    <h3>Instant Master Key Rotation</h3>
+                    <p>Envelope key separation lets you rotate your Master Password anytime in milliseconds without re-encrypting every record.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Security Architecture Highlights -->
+        <section class="card" id="security">
+            <h2>Security &amp; Compliance Architecture</h2>
+            <p>Engineered to meet strict enterprise security standards using native browser cryptography and Salesforce platform isolation:</p>
+            
+            <div class="security-banner">
+                <div class="security-stat">
+                    <strong>AES-256-GCM &amp; PBKDF2</strong>
+                    <span>310,000 SHA-256 iterations via native W3C Web Crypto API</span>
+                </div>
+                <div class="security-stat">
+                    <strong>Memory-Only Session Keys</strong>
+                    <span>Never written to cookies, localStorage, or server logs</span>
+                </div>
+                <div class="security-stat">
+                    <strong>100% Native Architecture</strong>
+                    <span>Zero external servers, third-party scripts, or callouts</span>
+                </div>
+            </div>
+
+            <ul class="clean-list">
+                <li><strong>Strict User Isolation:</strong> Every vault, credential, group name, and user setting is enforced with Salesforce sharing rules, User Mode queries, and dedicated Permission Set access.</li>
+                <li><strong>Vault Security Health Audit:</strong> Configurable age thresholds alert users when individual credentials or their Master Password need rotation.  In addition, weak password dectection and duplicate resused password count.</li>
+            </ul>
+        </section>
+
+        <!-- Support Section -->
+        <section class="card" id="support">
+            <h2>Customer Support &amp; Setup</h2>
+            <p>BESWARE: Password Manager installs cleanly via managed package with a single Permission Set (<code>Password_Manager_User</code>) for rapid onboarding.</p>
+            <ul class="clean-list">
+                <li><strong>Support Contact:</strong> <a href="mailto:support@yourdomain.com">support@yourdomain.com</a> (Response within 1–2 business days)</li>
+                <li><strong>Admin Setup Note:</strong> After installation, verify that Organization-Wide Defaults (OWD) are set to <em>Private</em> for the four custom vault objects and assign the <code>Password_Manager_User</code> permission set.</li>
+            </ul>
+        </section>
+
+        <!-- Privacy Policy Section -->
+        <section class="card" id="privacy">
+            <h2>Privacy Policy</h2>
+            <p><em>Effective Date: December 2026</em></p>
+            <p><strong>Zero-Knowledge Data Handling:</strong> BESWARE: Password Manager operates 100% natively within your organization's Salesforce environment. All encryption and decryption occur exclusively inside the user's web browser using the standard W3C Web Crypto API. Only encrypted ciphertext, cryptographic salts, and initialization vectors are stored in your Salesforce org.</p>
+            <p><strong>No External Servers or Data Collection:</strong> BESWARE does not transmit, collect, store, or process any customer data, telemetry, or credentials on external servers. Your data remains strictly inside your Salesforce instance under your organization's existing Salesforce Master Subscription Agreement.</p>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2026 BESWARE. All rights reserved. | Salesforce and AppExchange are trademarks of Salesforce, Inc.
+    </footer>
+
+</body>
+</html>
